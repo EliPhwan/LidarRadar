@@ -12,14 +12,11 @@ void loop() {
     if( i >= 60 && i <= 80){
       distance = 80;
     }
-    Serial.print("Degree: ");
     Serial.print(i);
     Serial.print(", ");
-    Serial.print("Distance: ");
     Serial.print(distance);
     Serial.print("\n");
     delay(20);
   } 
-  while(true){} // empty while loop to freeze loop until manual reboot
   
 } 
