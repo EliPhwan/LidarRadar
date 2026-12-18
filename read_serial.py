@@ -1,9 +1,12 @@
 import serial
+import matplotlib.pyplot as plt
+import math
 
 ser = serial.Serial("/dev/cu.usbmodemE83DC1E640182", 115200, timeout=1)
 
 angles = []
 distances = []
+ax = plt.subplot(projection="polar")
 
 while True:
     line = ser.readline().decode(errors="ignore").strip()
@@ -16,7 +19,13 @@ while True:
         angles.append(angle)
         distances.append(distance)
         if angle == 180:
-            print(len(angles))
+            radians = []
+            for j in angles:
+                converted = math.radians(j)
+                radians.append(converted)
+            ax.clear()
+            ax.scatter(radians, distances)
+            plt.pause(0.01)
             angles.clear()
             distances.clear()
 
