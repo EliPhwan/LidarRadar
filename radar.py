@@ -15,7 +15,7 @@ radians = []
 for j in angles:
     converted = math.radians(j)
     radians.append(converted)
-ax = plt.subplot(projection="polar")
+    plt.subplot(projection="polar")
 plt.scatter(radians, distances)
 plt.show()
 
